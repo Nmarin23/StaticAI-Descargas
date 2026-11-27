@@ -1,0 +1,63 @@
+{
+  "ediciones": {},
+  "fichas": [
+    {
+      "id": "tc",
+      "titulo": "Tasas de corrosión",
+      "texto": "",
+      "fuentes": [
+        {
+          "sha": "8c9980dab80acca1c7a209dd5b6659fe4b6ba3a34f34a66801a7d838d8df59f9",
+          "ubicacion": "Diapositiva 10",
+          "archivo": "05- Vida Remanente.pptx"
+        }
+      ]
+    },
+    {
+      "id": "vr",
+      "titulo": "Vida remanente",
+      "texto": "",
+      "fuentes": [
+        {
+          "sha": "8c9980dab80acca1c7a209dd5b6659fe4b6ba3a34f34a66801a7d838d8df59f9",
+          "ubicacion": "Diapositiva 11",
+          "archivo": "05- Vida Remanente.pptx"
+        }
+      ]
+    },
+    {
+      "id": "insp",
+      "titulo": "Intervalo de inspección",
+      "texto": "",
+      "fuentes": [
+        {
+          "sha": "8c9980dab80acca1c7a209dd5b6659fe4b6ba3a34f34a66801a7d838d8df59f9",
+          "ubicacion": "Diapositiva 13",
+          "archivo": "05- Vida Remanente.pptx"
+        },
+        {
+          "sha": "8c9980dab80acca1c7a209dd5b6659fe4b6ba3a34f34a66801a7d838d8df59f9",
+          "ubicacion": "Diapositiva 14",
+          "archivo": "05- Vida Remanente.pptx"
+        }
+      ]
+    },
+    {
+      "id": "unidades",
+      "titulo": "Conversión de pulgadas a milímetros",
+      "texto": "",
+      "fuentes": [
+        {
+          "sha": "57b7079533a24e2817e9168161ce68609301efec787452225b9a30af48821d97",
+          "ubicacion": "Página PDF 82",
+          "archivo": "ASME B31.3 (2018)(Inglés).pdf"
+        },
+        {
+          "sha": "3000451b892b0becbcc8cccf39832f5f243f109cc158d0fe311854c475a968f6",
+          "ubicacion": "Hoja2 · fila 8",
+          "archivo": "ejemplo_cbm.xlsx"
+        }
+      ]
+    }
+  ]
+}

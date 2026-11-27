@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10292f"><meta name="description" content="Consulta tus documentos de equipos estáticos y evalúa mediciones de espesor en tu navegador.">
+<title>StaticAI · Espacio de inspección</title>
+<link rel="icon" href="./marca.svg" type="image/svg+xml"><link rel="stylesheet" href="./app.css">
+<script defer src="./vendor/jszip.min.js"></script><script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#conversacion" aria-label="StaticAI, inicio"><img src="./marca.svg" alt=""><span>Static<span class="brand-ai">AI</span></span></a>
+<div class="nav-group"><p class="nav-label">Espacio de trabajo</p>
+<nav aria-label="Principal">
+<a href="#conversacion" data-nav="conversacion"><i data-icon="chat"></i><span>Conversación</span></a>
+<a href="#biblioteca" data-nav="biblioteca"><i data-icon="library"></i><span>Biblioteca</span><small id="nav-count">0</small></a>
+<a href="#calculo" data-nav="calculo"><i data-icon="calc"></i><span>Cálculo de tubería</span></a>
+</nav></div>
+<div class="aside-bottom"><i data-icon="shield"></i><div><b>Datos locales</b><small>En este navegador</small></div></div>
+</aside>
+<div class="work"><header class="topbar"><div class="crumb"><i data-icon="panel"></i><span>Espacio de trabajo</span><b aria-hidden="true">/</b><strong id="crumb-title">Conversación</strong></div><button id="theme" class="icon-button" type="button" aria-label="Cambiar tema" title="Cambiar tema"><i data-icon="sun"></i></button></header>
+<main id="main" tabindex="-1">
+<section data-view="conversacion">
+<div id="welcome"><div class="hero"><div class="hero-text"><div class="hero-label"><i data-icon="pulse"></i> Asistente de integridad</div><h1>¿Qué quieres<br>revisar hoy?</h1><p>Consulta tus documentos y analiza mediciones de tus equipos estáticos.</p></div>
+<div class="drawing"><canvas id="scheme" aria-label="Esquema de una tubería con un punto de medición de espesor" role="img"></canvas></div></div>
+<h2 class="section-title">Acciones rápidas</h2>
+<div class="quick-grid">
+<button class="quick" id="quick-equipment"><span class="tile-icon mint"><i data-icon="target"></i></span><strong>Buscar un equipo</strong><span>Consulta su ficha por código.</span></button>
+<a class="quick" href="#biblioteca"><span class="tile-icon blue"><i data-icon="book"></i></span><strong>Consultar documentos</strong><span>Explora tu biblioteca local.</span></a>
+<a class="quick" href="#calculo"><span class="tile-icon apricot"><i data-icon="chart"></i></span><strong>Analizar espesores</strong><span>Evalúa tasas y vida remanente.</span></a>
+</div></div>
+<div class="conversation-heading"><h2 id="chat-heading">Tu conversación</h2><button type="button" id="new-chat" class="quiet" hidden><i data-icon="plus"></i> Nueva conversación</button></div>
+<div id="messages" role="log" aria-live="polite"></div>
+<form id="composer" class="composer"><label for="query" class="sr">Tu consulta</label><textarea id="query" rows="2" maxlength="12000" placeholder="Pregunta por un equipo, una fuente o pega tus mediciones UT…"></textarea><div class="composer-base"><button class="text-button" type="button" id="attach-chat"><i data-icon="clip"></i> Adjuntar</button><button class="send" aria-label="Enviar consulta" title="Enviar consulta"><i data-icon="send"></i></button></div></form>
+<div class="composer-note"><i data-icon="shield"></i> Consulta local con referencias a tus archivos.</div>
+</section>
+<section data-view="biblioteca" hidden>
+<div class="page-head"><div><p class="overline">Documentación</p><h1>Biblioteca</h1><p>Reúne aquí las fuentes que vas a consultar.</p></div><button type="button" class="primary" id="add-file"><i data-icon="plus"></i> Adjuntar archivos</button></div>
+<div id="drop" class="drop"><span class="tile-icon mint"><i data-icon="upload"></i></span><div><b>Arrastra tus documentos aquí</b><p>PDF, Word, PowerPoint, Excel, CSV y TXT</p></div></div>
+<div id="import-status" role="status"></div>
+<div class="section-line"><h2>Mis documentos <span id="doc-count" class="counter">0</span></h2><label class="filter"><i data-icon="search"></i><input id="doc-filter" type="search" aria-label="Filtrar documentos" placeholder="Filtrar documentos"></label></div>
+<div class="surface" id="doc-list"></div></section>
+<section data-view="calculo" hidden>
+<div class="page-head"><div><p class="overline">Análisis de espesores</p><h1>Cálculo de tubería</h1><p>Compara mediciones de un mismo punto de control.</p></div></div>
+<div class="calc-grid"><form class="surface calc-form" id="calc-form"><div class="section-line"><h2>Mediciones UT</h2><label class="unit">Unidad <select id="unit" name="unit"><option value="mm">mm</option><option value="in">pulg</option></select></label></div>
+<div class="table-input"><span>Lectura</span><span>Año o fecha</span><span>Espesor</span></div>
+<div id="measurements"></div>
+<label class="check"><input type="checkbox" name="comparable"> Corresponden al mismo punto, orientación y condiciones comparables.</label>
+<details id="life-inputs"><summary>Vida remanente y proyección</summary><div class="fields"><label>Espesor de retiro <input name="limit" inputmode="decimal" placeholder="En la unidad seleccionada"></label><label>Referencia del retiro <input name="reference" placeholder="Documento y ubicación aplicables"></label><label>Horizonte de proyección (años) <input name="horizon" inputmode="decimal" placeholder="Opcional"></label><label class="check"><input type="checkbox" name="linear"> La tendencia lineal es aplicable.</label></div></details>
+<button class="primary" type="submit"><i data-icon="calc"></i> Calcular</button></form>
+<div><div class="surface result" id="result" aria-live="polite"></div></div></div>
+</section>
+</main></div></div>
+<input id="files" type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.csv,.txt,.md" hidden>
+<dialog id="reader"><div class="modal-head"><div><p class="overline">Fuente local</p><h2 id="reader-title"></h2></div><button type="button" class="icon-button" id="close-reader" aria-label="Cerrar documento"><i data-icon="close"></i></button></div><div id="reader-body"></div></dialog>
+<div role="status" id="toast" class="toast" hidden></div>
+</body></html>
